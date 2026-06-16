@@ -18,7 +18,7 @@ steps:
 - task: AzureCLI@2
   displayName: "Terraform Init"
   inputs:
-    azureSubscription: 'Your-Service-Connection-Name'
+    azureSubscription: 'azure2devopsSC'
     scriptType: bash
     scriptLocation: inlineScript
     inlineScript: |
@@ -28,7 +28,7 @@ steps:
 - task: AzureCLI@2
   displayName: "Terraform Validate"
   inputs:
-    azureSubscription: 'Your-Service-Connection-Name'
+    azureSubscription: 'azure2devopsSC'
     scriptType: bash
     scriptLocation: inlineScript
     inlineScript: |
@@ -38,7 +38,7 @@ steps:
 - task: AzureCLI@2
   displayName: "Terraform Plan"
   inputs:
-    azureSubscription: 'Your-Service-Connection-Name'
+    azureSubscription: 'azure2devopsSC'
     scriptType: bash
     scriptLocation: inlineScript
     inlineScript: |
@@ -48,7 +48,7 @@ steps:
 - task: AzureCLI@2
   displayName: "Terraform Apply"
   inputs:
-    azureSubscription: 'Your-Service-Connection-Name'
+    azureSubscription: 'azure2devopsSC'
     scriptType: bash
     scriptLocation: inlineScript
     inlineScript: |
