@@ -21,7 +21,7 @@ steps:
 - task: AzureCLI@2
   displayName: "Fetch SP Details"
   inputs:
-    azureSubscription: 'YOUR-SERVICE-CONNECTION-NAME'
+    azureSubscription: 'azure2devopsSC'
     scriptType: bash
     scriptLocation: inlineScript
     inlineScript: |
