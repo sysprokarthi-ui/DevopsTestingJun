@@ -9,7 +9,7 @@ variables:
 
 steps:
 
-# ✅ Install Terraform
+# Install Terraform
 - script: |
     wget https://releases.hashicorp.com/terraform/$(TF_VERSION)/terraform_$(TF_VERSION)_linux_amd64.zip
     unzip terraform_$(TF_VERSION)_linux_amd64.zip
@@ -17,11 +17,11 @@ steps:
     terraform version
   displayName: "Install Terraform"
 
-# ✅ Get Service Principal details and export as pipeline variables
+# Fetch Service Principal values
 - task: AzureCLI@2
   displayName: "Fetch SP Details"
   inputs:
-    azureSubscription: 'azure2devopsSC'
+    azureSubscription: 'YOUR-SERVICE-CONNECTION-NAME'
     scriptType: bash
     scriptLocation: inlineScript
     inlineScript: |
@@ -31,37 +31,35 @@ steps:
       SUB_ID=$(az account show --query id -o tsv)
       echo "##vso[task.setvariable variable=ARM_SUBSCRIPTION_ID]$SUB_ID"
 
-# ✅ Terraform Init
+# Terraform Init
 - script: |
     terraform init -reconfigure
   displayName: "Terraform Init"
   env:
     ARM_CLIENT_ID: $(ARM_CLIENT_ID)
     ARM_CLIENT_SECRET: $(ARM_CLIENT_SECRET)
-    ARM_SUBSCRIPTION_ID: $(ARM_SUBSCRIPTION_ID)
     ARM_TENANT_ID: $(ARM_TENANT_ID)
+    ARM_SUBSCRIPTION_ID: $(ARM_SUBSCRIPTION_ID)
     ARM_USE_AZUREAD: true
 
-
-# ✅ Terraform Plan
+# Terraform Plan
 - script: |
     terraform plan -out=tfplan
   displayName: "Terraform Plan"
-env:
-  ARM_CLIENT_ID: $(ARM_CLIENT_ID)
-  ARM_CLIENT_SECRET: $(ARM_CLIENT_SECRET)
-  ARM_SUBSCRIPTION_ID: $(ARM_SUBSCRIPTION_ID)
-  ARM_TENANT_ID: $(ARM_TENANT_ID)
-  ARM_USE_AZUREAD: true
-)
+  env:
+    ARM_CLIENT_ID: $(ARM_CLIENT_ID)
+    ARM_CLIENT_SECRET: $(ARM_CLIENT_SECRET)
+    ARM_TENANT_ID: $(ARM_TENANT_ID)
+    ARM_SUBSCRIPTION_ID: $(ARM_SUBSCRIPTION_ID)
+    ARM_USE_AZUREAD: true
 
-# ✅ Terraform Apply
+# Terraform Apply
 - script: |
     terraform apply -auto-approve tfplan
   displayName: "Terraform Apply"
-env:
-  ARM_CLIENT_ID: $(ARM_CLIENT_ID)
-  ARM_CLIENT_SECRET: $(ARM_CLIENT_SECRET)
-  ARM_SUBSCRIPTION_ID: $(ARM_SUBSCRIPTION_ID)
-  ARM_TENANT_ID: $(ARM_TENANT_ID)
-  ARM_USE_AZUREAD: true
+  env:
+    ARM_CLIENT_ID: $(ARM_CLIENT_ID)
+    ARM_CLIENT_SECRET: $(ARM_CLIENT_SECRET)
+    ARM_TENANT_ID: $(ARM_TENANT_ID)
+    ARM_SUBSCRIPTION_ID: $(ARM_SUBSCRIPTION_ID)
+    ARM_USE_AZUREAD: true
