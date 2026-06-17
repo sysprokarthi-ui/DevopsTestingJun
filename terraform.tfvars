@@ -1,2 +1,2 @@
-resource_group_name = "Jun16Test"
+resource_group_name = "Jun17Test"
 location            = "centralindia"
