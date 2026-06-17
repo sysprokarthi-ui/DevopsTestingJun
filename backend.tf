@@ -9,4 +9,3 @@ terraform {
     subscription_id  = "542dcbb5-5cf5-48f4-be13-c168fa273aa7"
   }
 }
-``
