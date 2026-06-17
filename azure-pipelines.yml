@@ -17,24 +17,41 @@ steps:
     terraform version
   displayName: "Install Terraform"
 
-# Fetch Service Principal values
+# Fetch Service Principal details from Service Connection
 - task: AzureCLI@2
   displayName: "Fetch SP Details"
   inputs:
     azureSubscription: 'azure2devopsSC'
+    addSpnToEnvironment: true
     scriptType: bash
     scriptLocation: inlineScript
     inlineScript: |
+      echo "Setting Terraform auth variables..."
+
       echo "##vso[task.setvariable variable=ARM_CLIENT_ID]$servicePrincipalId"
-      echo "##vso[task.setvariable variable=ARM_CLIENT_SECRET]$servicePrincipalKey"
       echo "##vso[task.setvariable variable=ARM_TENANT_ID]$tenantId"
+      echo "##vso[task.setvariable variable=ARM_CLIENT_SECRET;issecret=true]$servicePrincipalKey"
+
       SUB_ID=$(az account show --query id -o tsv)
       echo "##vso[task.setvariable variable=ARM_SUBSCRIPTION_ID]$SUB_ID"
+
+      echo "Client ID and Tenant ID captured successfully."
 
 # Terraform Init
 - script: |
     terraform init -reconfigure
   displayName: "Terraform Init"
+  env:
+    ARM_CLIENT_ID: $(ARM_CLIENT_ID)
+    ARM_CLIENT_SECRET: $(ARM_CLIENT_SECRET)
+    ARM_TENANT_ID: $(ARM_TENANT_ID)
+    ARM_SUBSCRIPTION_ID: $(ARM_SUBSCRIPTION_ID)
+    ARM_USE_AZUREAD: true
+
+# Terraform Validate
+- script: |
+    terraform validate
+  displayName: "Terraform Validate"
   env:
     ARM_CLIENT_ID: $(ARM_CLIENT_ID)
     ARM_CLIENT_SECRET: $(ARM_CLIENT_SECRET)
